@@ -51,6 +51,9 @@ function siteFiles() {
           '  X-Frame-Options: DENY',
           ...(PRODUCTION ? ['  Strict-Transport-Security: max-age=31536000; includeSubDomains'] : []),
           ...(INDEXABLE ? [] : ['  X-Robots-Tag: noindex, nofollow']),
+          // Pictures embedded in client emails (quotes): public so mail apps can load them, never indexed.
+          '/correo/*',
+          '  X-Robots-Tag: noindex',
           '/fonts/*',
           '  Cache-Control: public, max-age=31536000, immutable',
           '/_astro/*',
